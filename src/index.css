@@ -1,12 +1,14 @@
 
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Custom color palette for PustakaWeb */
+/* Enhanced color palette for PustakaWeb */
 @layer base {
   :root {
-    --background: 0 0% 95%; /* #F2F2F2 */
+    --background: 0 0% 98%; /* #FAFAFA - lighter background */
     --foreground: 0 0% 35%; /* #595959 */
 
     --card: 0 0% 100%;
@@ -16,33 +18,33 @@
     --popover-foreground: 0 0% 35%;
 
     --primary: 0 0% 35%; /* #595959 */
-    --primary-foreground: 0 0% 95%;
+    --primary-foreground: 0 0% 98%;
 
-    --secondary: 0 0% 65%; /* #A6A6A6 */
-    --secondary-foreground: 0 0% 15%;
+    --secondary: 0 0% 95%; /* #F2F2F2 */
+    --secondary-foreground: 0 0% 25%;
 
-    --muted: 0 0% 65%;
-    --muted-foreground: 0 0% 35%;
+    --muted: 0 0% 95%;
+    --muted-foreground: 0 0% 45%;
 
     --accent: 0 0% 15%; /* #262626 */
-    --accent-foreground: 0 0% 95%;
+    --accent-foreground: 0 0% 98%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 0 0% 85%;
-    --input: 0 0% 85%;
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
     --ring: 0 0% 35%;
 
-    --radius: 0.5rem;
+    --radius: 0.75rem;
 
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 0 0% 35%;
     --sidebar-primary: 0 0% 35%;
     --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 0 0% 90%;
+    --sidebar-accent: 0 0% 95%;
     --sidebar-accent-foreground: 0 0% 35%;
-    --sidebar-border: 0 0% 85%;
+    --sidebar-border: 0 0% 90%;
     --sidebar-ring: 0 0% 35%;
 
     /* Custom colors for PustakaWeb */
@@ -54,72 +56,245 @@
   }
 
   .dark {
-    --background: 0 0% 5%;
+    --background: 0 0% 5%; /* #0D0D0D */
     --foreground: 0 0% 95%;
-    --card: 0 0% 15%;
+    
+    --card: 0 0% 8%; /* #141414 */
     --card-foreground: 0 0% 95%;
-    --popover: 0 0% 15%;
+    
+    --popover: 0 0% 8%;
     --popover-foreground: 0 0% 95%;
+    
     --primary: 0 0% 95%;
     --primary-foreground: 0 0% 5%;
-    --secondary: 0 0% 25%;
+    
+    --secondary: 0 0% 15%; /* #262626 */
     --secondary-foreground: 0 0% 95%;
-    --muted: 0 0% 25%;
+    
+    --muted: 0 0% 15%;
     --muted-foreground: 0 0% 65%;
-    --accent: 0 0% 25%;
+    
+    --accent: 0 0% 20%;
     --accent-foreground: 0 0% 95%;
-    --border: 0 0% 25%;
-    --input: 0 0% 25%;
+    
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
     --ring: 0 0% 75%;
+
+    --graphic-bg: 0 0% 15%; /* Dark mode background */
+    --graphic-secondary: 0 0% 65%;
+    --graphic-primary: 0 0% 95%;
+    --graphic-accent: 0 0% 85%;
+    --graphic-dark: 0 0% 5%;
   }
 }
 
 @layer base {
   * {
-    @apply border-border;
+    @apply border-border transition-colors duration-200;
   }
 
   body {
-    @apply bg-background text-foreground font-sans;
+    @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-feature-settings: 'cv11', 'ss01';
+    font-variation-settings: 'opsz' 32;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Poppins', system-ui, sans-serif;
+    font-weight: 600;
   }
 }
 
-/* Custom utility classes */
+/* Enhanced animations and transitions */
 @layer utilities {
-  .graphic-bg {
-    background-color: hsl(var(--graphic-bg));
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
   }
-  
-  .graphic-secondary {
-    color: hsl(var(--graphic-secondary));
+
+  .animate-slide-up {
+    animation: slideUp 0.5s ease-out forwards;
   }
-  
-  .graphic-primary {
-    color: hsl(var(--graphic-primary));
+
+  .animate-scale-in {
+    animation: scaleIn 0.3s ease-out forwards;
   }
-  
-  .graphic-accent {
-    background-color: hsl(var(--graphic-accent));
+
+  .animate-glow {
+    animation: glow 2s ease-in-out infinite alternate;
   }
-  
-  .graphic-dark {
-    background-color: hsl(var(--graphic-dark));
+
+  .hover-lift {
+    @apply transition-all duration-300 ease-out;
+  }
+
+  .hover-lift:hover {
+    @apply transform -translate-y-2 shadow-xl;
+  }
+
+  .glass-effect {
+    @apply backdrop-blur-sm bg-white/10 border border-white/20;
+  }
+
+  .dark .glass-effect {
+    @apply bg-black/20 border-white/10;
+  }
+
+  .btn-glow {
+    @apply relative overflow-hidden;
+  }
+
+  .btn-glow::before {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-r from-transparent via-white/25 to-transparent;
+    transform: translateX(-100%);
+    transition: transform 0.6s ease;
+  }
+
+  .btn-glow:hover::before {
+    transform: translateX(100%);
+  }
+
+  .parallax {
+    transform: translate3d(0, 0, 0);
+    will-change: transform;
   }
 }
 
-/* Reading mode styles */
-.reading-mode {
-  line-height: 1.7;
-  font-size: 1.1rem;
-  color: hsl(var(--graphic-primary));
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes glow {
+  from {
+    box-shadow: 0 0 20px -10px theme('colors.primary');
+  }
+  to {
+    box-shadow: 0 0 20px -5px theme('colors.primary');
+  }
+}
+
+/* Enhanced component styles */
 .book-card {
-  transition: all 0.3s ease;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  @apply transition-all duration-300 ease-out hover-lift;
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  border-radius: 0.75rem;
 }
 
 .book-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+}
+
+.dark .book-card {
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.3), 0 2px 4px -2px rgb(0 0 0 / 0.3);
+}
+
+.dark .book-card:hover {
+  box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.4), 0 8px 10px -6px rgb(0 0 0 / 0.4);
+}
+
+.nav-item {
+  @apply relative px-4 py-2 rounded-lg transition-all duration-200;
+}
+
+.nav-item::before {
+  content: '';
+  @apply absolute inset-0 rounded-lg bg-primary/5 scale-0 transition-transform duration-200;
+}
+
+.nav-item:hover::before {
+  @apply scale-100;
+}
+
+.nav-item.active {
+  @apply bg-primary/10 text-primary font-medium;
+}
+
+.custom-shadow {
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+
+.dark .custom-shadow {
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.3), 0 4px 6px -4px rgb(0 0 0 / 0.3);
+}
+
+/* Improved form styles */
+.form-container {
+  @apply space-y-6 p-8 rounded-xl custom-shadow bg-card;
+}
+
+/* Enhanced modal styles */
+.modal-overlay {
+  @apply fixed inset-0 bg-black/50 backdrop-blur-sm z-50;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.modal-content {
+  @apply bg-card rounded-xl custom-shadow animate-scale-in;
+}
+
+/* Reading mode enhancements */
+.reading-mode {
+  line-height: 1.8;
+  font-size: 1.125rem;
+  color: hsl(var(--graphic-primary));
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+/* Mobile responsive improvements */
+@media (max-width: 768px) {
+  .mobile-padding {
+    @apply px-4 py-2;
+  }
+  
+  .mobile-text {
+    @apply text-sm;
+  }
+}
+
+/* Custom scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  @apply bg-muted/30 rounded-full;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  @apply bg-muted-foreground/30 rounded-full;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  @apply bg-muted-foreground/50;
 }
