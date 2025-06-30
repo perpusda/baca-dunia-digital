@@ -1,16 +1,25 @@
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Navigation } from '@/components/Navigation';
-import { Star, User, Calendar, Download, Heart, Share2 } from 'lucide-react';
+import { Star, User, Calendar, Download, Heart, Share2, Smile, Frown, Meh, Lightbulb } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Textarea } from '@/components/ui/textarea';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { HelpChat } from '@/components/HelpChat';
+import { aiService } from '@/services/aiService';
 
 const BookDetail = () => {
   const [userRating, setUserRating] = useState(0);
   const [comment, setComment] = useState('');
   const [isReading, setIsReading] = useState(false);
+  const [bookInsights, setBookInsights] = useState(null);
+
+  useEffect(() => {
+    // Get AI insights for this book
+    const insights = aiService.getBookInsights('1');
+    setBookInsights(insights);
+  }, []);
 
   // Sample book data
   const book = {
@@ -65,6 +74,18 @@ const BookDetail = () => {
         onClick={interactive ? () => setUserRating(index + 1) : undefined}
       />
     ));
+  };
+
+  const getSentimentIcon = (comment: string) => {
+    const sentiment = aiService.analyzeSentiment(comment);
+    switch (sentiment.sentiment) {
+      case 'positive':
+        return <Smile className="h-4 w-4 text-green-500" />;
+      case 'negative':
+        return <Frown className="h-4 w-4 text-red-500" />;
+      default:
+        return <Meh className="h-4 w-4 text-gray-500" />;
+    }
   };
 
   const handleSubmitReview = () => {
@@ -168,6 +189,36 @@ const BookDetail = () => {
               </CardContent>
             </Card>
 
+            {/* AI Insights */}
+            {bookInsights && (
+              <Card className="border-primary/20">
+                <CardHeader>
+                  <CardTitle className="flex items-center text-primary">
+                    <Lightbulb className="h-6 w-6 mr-2" />
+                    Wawasan Utama dari AI
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-4">
+                    <p className="text-gray-700 font-medium bg-primary/5 p-4 rounded-lg">
+                      {bookInsights.summary}
+                    </p>
+                    <div>
+                      <h4 className="font-semibold text-gray-900 mb-3">Poin-poin Kunci:</h4>
+                      <ul className="space-y-2">
+                        {bookInsights.insights.map((insight, index) => (
+                          <li key={index} className="flex items-start">
+                            <div className="w-2 h-2 bg-primary rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                            <span className="text-gray-700">{insight}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            )}
+
             {/* Write Review */}
             <Card>
               <CardHeader>
@@ -204,7 +255,7 @@ const BookDetail = () => {
               </CardContent>
             </Card>
 
-            {/* Reviews */}
+            {/* Reviews with Sentiment Analysis */}
             <Card>
               <CardHeader>
                 <CardTitle>Ulasan Pembaca</CardTitle>
@@ -223,8 +274,9 @@ const BookDetail = () => {
                             <h4 className="font-medium text-gray-900">{review.userName}</h4>
                             <span className="text-sm text-gray-500">{review.date}</span>
                           </div>
-                          <div className="flex items-center mb-2">
+                          <div className="flex items-center mb-2 space-x-2">
                             {renderStars(review.rating)}
+                            {getSentimentIcon(review.comment)}
                           </div>
                           <p className="text-gray-700">{review.comment}</p>
                         </div>
@@ -254,6 +306,8 @@ const BookDetail = () => {
           </div>
         </div>
       )}
+
+      <HelpChat />
     </div>
   );
 };

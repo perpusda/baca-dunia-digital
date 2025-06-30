@@ -1,12 +1,52 @@
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { BookOpen, Search, Star, TrendingUp, Users, Award } from 'lucide-react';
+import { BookOpen, Search, Star, TrendingUp, Users, Award, Target, Clock } from 'lucide-react';
 import { Navigation } from '@/components/Navigation';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { HelpChat } from '@/components/HelpChat';
+import { aiService } from '@/services/aiService';
 
 const Home = () => {
+  const [recommendations, setRecommendations] = useState([]);
+  const [readingChallenges, setReadingChallenges] = useState([]);
+
+  // Sample books data (in real app, this would come from your API)
+  const sampleBooks = [
+    {
+      id: '1',
+      title: 'Laskar Pelangi',
+      author: 'Andrea Hirata',
+      category: 'Sastra Indonesia',
+      description: 'Novel klasik Indonesia tentang perjuangan pendidikan di Belitung.'
+    },
+    {
+      id: '2',
+      title: 'Bumi Manusia',
+      author: 'Pramoedya Ananta Toer',
+      category: 'Sejarah',
+      description: 'Bagian pertama dari Tetralogi Buru yang menggambarkan kehidupan di masa kolonial.'
+    },
+    {
+      id: '3',
+      title: 'Filosofi Teras',
+      author: 'Henry Manampiring',
+      category: 'Filosofi',
+      description: 'Pengenalan filosofi Stoikisme untuk kehidupan modern.'
+    }
+  ];
+
+  useEffect(() => {
+    // Get AI recommendations
+    const recs = aiService.getRecommendations(sampleBooks);
+    setRecommendations(recs);
+
+    // Get reading challenges
+    const challenges = aiService.getReadingChallenges();
+    setReadingChallenges(challenges);
+  }, []);
+
   const stats = [
     { label: 'Total Buku', value: '2,500+', icon: BookOpen },
     { label: 'Pengguna Aktif', value: '1,200+', icon: Users },
@@ -22,8 +62,8 @@ const Home = () => {
     },
     {
       icon: Search,
-      title: 'Pencarian Mudah',
-      description: 'Temukan buku favorit Anda dengan sistem pencarian yang canggih'
+      title: 'Pencarian Pintar',
+      description: 'Temukan buku favorit dengan sistem pencarian AI yang canggih'
     },
     {
       icon: Star,
@@ -32,8 +72,8 @@ const Home = () => {
     },
     {
       icon: Award,
-      title: 'Rekomendasi Personal',
-      description: 'Dapatkan rekomendasi buku yang sesuai dengan minat baca Anda'
+      title: 'Rekomendasi AI',
+      description: 'Dapatkan rekomendasi buku personal dari AI berdasarkan minat Anda'
     }
   ];
 
@@ -71,8 +111,91 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Stats Section */}
+      {/* AI Recommendations Section */}
+      {recommendations.length > 0 && (
+        <section className="py-16 px-4">
+          <div className="max-w-6xl mx-auto">
+            <div className="text-center mb-12">
+              <h2 className="text-3xl font-bold mb-4 flex items-center justify-center">
+                <Star className="h-8 w-8 text-primary mr-3" />
+                Rekomendasi untuk Anda
+              </h2>
+              <p className="text-xl text-muted-foreground">
+                Dipilih khusus berdasarkan minat bacaan Anda
+              </p>
+            </div>
+            
+            <div className="grid md:grid-cols-3 gap-6">
+              {recommendations.map((rec) => (
+                <Card key={rec.id} className="book-card group hover:shadow-lg transition-all duration-300">
+                  <CardHeader>
+                    <CardTitle className="text-lg">{rec.title}</CardTitle>
+                    <CardDescription>oleh {rec.author}</CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-sm text-muted-foreground mb-3">{rec.reason}</p>
+                    <Button asChild size="sm" className="w-full">
+                      <Link to={`/book/${rec.id}`}>
+                        Lihat Detail
+                      </Link>
+                    </Button>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Reading Challenges Section */}
       <section className="py-16 px-4 bg-card/50">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold mb-4 flex items-center justify-center">
+              <Target className="h-8 w-8 text-primary mr-3" />
+              Jalur Membaca Rekomendasi
+            </h2>
+            <p className="text-xl text-muted-foreground">
+              Tantangan membaca yang dirancang khusus untuk mengembangkan wawasan Anda
+            </p>
+          </div>
+          
+          <div className="grid md:grid-cols-3 gap-6">
+            {readingChallenges.map((challenge) => (
+              <Card key={challenge.id} className="book-card group">
+                <CardHeader>
+                  <CardTitle className="text-lg flex items-center">
+                    <Award className="h-5 w-5 text-primary mr-2" />
+                    {challenge.title}
+                  </CardTitle>
+                  <CardDescription>{challenge.description}</CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-3">
+                    <div className="flex items-center text-sm text-muted-foreground">
+                      <Clock className="h-4 w-4 mr-2" />
+                      {challenge.duration}
+                    </div>
+                    <div className="flex items-center text-sm text-muted-foreground">
+                      <BookOpen className="h-4 w-4 mr-2" />
+                      {challenge.books.length} buku
+                    </div>
+                    <div className="text-xs bg-primary/10 text-primary px-2 py-1 rounded-full inline-block">
+                      {challenge.difficulty}
+                    </div>
+                    <Button size="sm" className="w-full mt-4" variant="outline">
+                      Mulai Tantangan
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Stats Section */}
+      <section className="py-16 px-4">
         <div className="max-w-6xl mx-auto">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             {stats.map((stat, index) => (
@@ -152,6 +275,9 @@ const Home = () => {
           </p>
         </div>
       </footer>
+
+      {/* Floating Help Chat */}
+      <HelpChat />
     </div>
   );
 };
