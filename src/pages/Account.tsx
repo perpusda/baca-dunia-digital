@@ -1,313 +1,406 @@
 
 import React, { useState } from 'react';
 import { Navigation } from '@/components/Navigation';
-import { User, Settings, BookOpen, Heart, MessageCircle, Download, Camera, Edit3, Save, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Badge } from '@/components/ui/badge';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Badge } from '@/components/ui/badge';
+import { Textarea } from '@/components/ui/textarea';
+import { BookOpen, User, Settings, Star, Clock, Heart, Edit, Mail, Phone, MapPin } from 'lucide-react';
 
 const Account = () => {
-  const [isEditing, setIsEditing] = useState(false);
+  const [isEditOpen, setIsEditOpen] = useState(false);
   const [userProfile, setUserProfile] = useState({
-    name: 'Ahmad Suryadi',
-    email: 'ahmad.suryadi@email.com',
-    avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&h=200&fit=crop',
-    joinDate: '15 Januari 2024',
-    membershipType: 'Premium'
+    name: 'Ahmad Rizki',
+    email: 'ahmad.rizki@email.com',
+    phone: '+62 812 3456 7890',
+    location: 'Blora, Jawa Tengah',
+    bio: 'Seorang pembaca yang gemar membaca buku fiksi dan non-fiksi. Bergabung dengan Baca Kita untuk berbagi pengalaman membaca.',
+    joinDate: 'Januari 2024',
+    avatar: ''
   });
 
   const readingStats = {
-    booksRead: 24,
+    totalBooks: 47,
     currentlyReading: 3,
-    favorites: 12,
-    reviews: 8
+    completedThisMonth: 8,
+    favoriteGenre: 'Fiksi Ilmiah',
+    totalHours: 156,
+    averageRating: 4.2
   };
 
   const recentActivity = [
     {
-      id: 1,
-      type: 'read',
-      title: 'Selesai membaca "Laskar Pelangi"',
-      date: '2 hari yang lalu',
-      icon: BookOpen
+      type: 'finished',
+      book: 'Dune',
+      author: 'Frank Herbert',
+      date: '2 hari lalu',
+      rating: 5
     },
     {
-      id: 2,
-      type: 'review',
-      title: 'Memberikan ulasan untuk "Bumi Manusia"',
-      date: '1 minggu yang lalu',
-      icon: MessageCircle
+      type: 'started',
+      book: 'The Martian',
+      author: 'Andy Weir',
+      date: '5 hari lalu',
+      rating: null
     },
     {
-      id: 3,
-      type: 'favorite',
-      title: 'Menambahkan "Negeri 5 Menara" ke favorit',
-      date: '2 minggu yang lalu',
-      icon: Heart
+      type: 'reviewed',
+      book: 'Foundation',
+      author: 'Isaac Asimov',
+      date: '1 minggu lalu',
+      rating: 4
     }
   ];
 
-  const favoriteBooks = [
+  const currentlyReading = [
     {
-      id: '1',
-      title: 'Laskar Pelangi',
-      author: 'Andrea Hirata',
-      cover: 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=120&h=160&fit=crop'
+      title: 'Project Hail Mary',
+      author: 'Andy Weir',
+      progress: 65,
+      cover: '/placeholder.svg'
     },
     {
-      id: '2',
-      title: 'Bumi Manusia',
-      author: 'Pramoedya Ananta Toer',
-      cover: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&h=160&fit=crop'
+      title: 'Klara and the Sun',
+      author: 'Kazuo Ishiguro',
+      progress: 23,
+      cover: '/placeholder.svg'
     },
     {
-      id: '3',
-      title: 'Negeri 5 Menara',
-      author: 'Ahmad Fuadi',
-      cover: 'https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=120&h=160&fit=crop'
+      title: 'The Seven Husbands of Evelyn Hugo',
+      author: 'Taylor Jenkins Reid',
+      progress: 89,
+      cover: '/placeholder.svg'
     }
   ];
 
   const handleSaveProfile = () => {
-    setIsEditing(false);
+    setIsEditOpen(false);
     // Here you would typically save to backend
     console.log('Profile saved:', userProfile);
   };
 
   return (
-    <div className="min-h-screen bg-background animate-fade-in">
+    <div className="min-h-screen bg-gradient-to-br from-background via-background to-muted/30">
       <Navigation />
       
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        {/* Profile Header */}
-        <Card className="mb-8 custom-shadow animate-slide-up">
-          <CardContent className="p-8">
-            <div className="flex flex-col md:flex-row items-center md:items-start gap-6">
-              <div className="relative">
-                <Avatar className="w-32 h-32 border-4 border-primary/20">
-                  <AvatarImage src={userProfile.avatar} alt={userProfile.name} />
-                  <AvatarFallback className="text-2xl">{userProfile.name.charAt(0)}</AvatarFallback>
-                </Avatar>
-                <Button
-                  size="sm"
-                  variant="secondary"
-                  className="absolute -bottom-2 -right-2 rounded-full w-10 h-10 p-0"
-                >
-                  <Camera className="h-4 w-4" />
-                </Button>
-              </div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        {/* Header */}
+        <div className="mb-8">
+          <h1 className="text-3xl font-bold mb-2">Akun Saya</h1>
+          <p className="text-muted-foreground">Kelola profil dan aktivitas membaca Anda di Baca Kita</p>
+        </div>
+
+        {/* Profile Overview */}
+        <Card className="mb-8 book-card">
+          <CardContent className="p-6">
+            <div className="flex flex-col md:flex-row items-start md:items-center gap-6">
+              <Avatar className="h-24 w-24">
+                <AvatarImage src={userProfile.avatar} alt={userProfile.name} />
+                <AvatarFallback className="text-2xl font-bold bg-primary/10 text-primary">
+                  {userProfile.name.split(' ').map(n => n[0]).join('')}
+                </AvatarFallback>
+              </Avatar>
               
-              <div className="flex-1 text-center md:text-left">
-                <div className="flex items-center justify-center md:justify-start gap-3 mb-2">
-                  <h1 className="text-3xl font-bold">{userProfile.name}</h1>
-                  <Badge variant="secondary" className="bg-primary/10 text-primary">
-                    {userProfile.membershipType}
-                  </Badge>
+              <div className="flex-1">
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-4">
+                  <div>
+                    <h2 className="text-2xl font-bold mb-1">{userProfile.name}</h2>
+                    <p className="text-muted-foreground mb-2">Bergabung sejak {userProfile.joinDate}</p>
+                    <Badge variant="secondary" className="mb-2">
+                      <Star className="h-3 w-3 mr-1" />
+                      Pembaca Aktif
+                    </Badge>
+                  </div>
+                  
+                  <Dialog open={isEditOpen} onOpenChange={setIsEditOpen}>
+                    <DialogTrigger asChild>
+                      <Button variant="outline" className="hover-lift">
+                        <Edit className="h-4 w-4 mr-2" />
+                        Edit Profil
+                      </Button>
+                    </DialogTrigger>
+                    <DialogContent className="sm:max-w-[500px]">
+                      <DialogHeader>
+                        <DialogTitle>Edit Profil</DialogTitle>
+                        <DialogDescription>
+                          Perbarui informasi profil Anda di sini.
+                        </DialogDescription>
+                      </DialogHeader>
+                      <div className="grid gap-4 py-4">
+                        <div className="grid gap-2">
+                          <Label htmlFor="name">Nama Lengkap</Label>
+                          <Input
+                            id="name"
+                            value={userProfile.name}
+                            onChange={(e) => setUserProfile({...userProfile, name: e.target.value})}
+                          />
+                        </div>
+                        <div className="grid gap-2">
+                          <Label htmlFor="email">Email</Label>
+                          <Input
+                            id="email"
+                            type="email"
+                            value={userProfile.email}
+                            onChange={(e) => setUserProfile({...userProfile, email: e.target.value})}
+                          />
+                        </div>
+                        <div className="grid gap-2">
+                          <Label htmlFor="phone">Nomor Telepon</Label>
+                          <Input
+                            id="phone"
+                            value={userProfile.phone}
+                            onChange={(e) => setUserProfile({...userProfile, phone: e.target.value})}
+                          />
+                        </div>
+                        <div className="grid gap-2">
+                          <Label htmlFor="location">Lokasi</Label>
+                          <Input
+                            id="location"
+                            value={userProfile.location}
+                            onChange={(e) => setUserProfile({...userProfile, location: e.target.value})}
+                          />
+                        </div>
+                        <div className="grid gap-2">
+                          <Label htmlFor="bio">Bio</Label>
+                          <Textarea
+                            id="bio"
+                            value={userProfile.bio}
+                            onChange={(e) => setUserProfile({...userProfile, bio: e.target.value})}
+                            rows={3}
+                          />
+                        </div>
+                      </div>
+                      <div className="flex justify-end gap-2">
+                        <Button variant="outline" onClick={() => setIsEditOpen(false)}>
+                          Batal
+                        </Button>
+                        <Button onClick={handleSaveProfile}>
+                          Simpan Perubahan
+                        </Button>
+                      </div>
+                    </DialogContent>
+                  </Dialog>
                 </div>
-                <p className="text-muted-foreground mb-2">{userProfile.email}</p>
-                <p className="text-sm text-muted-foreground mb-4">
-                  Bergabung sejak {userProfile.joinDate}
-                </p>
                 
-                {/* Reading Stats */}
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
-                  <div className="text-center">
-                    <div className="text-2xl font-bold text-primary">{readingStats.booksRead}</div>
-                    <div className="text-sm text-muted-foreground">Buku Dibaca</div>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
+                  <div className="flex items-center gap-2">
+                    <Mail className="h-4 w-4 text-muted-foreground" />
+                    <span>{userProfile.email}</span>
                   </div>
-                  <div className="text-center">
-                    <div className="text-2xl font-bold text-primary">{readingStats.currentlyReading}</div>
-                    <div className="text-sm text-muted-foreground">Sedang Dibaca</div>
+                  <div className="flex items-center gap-2">
+                    <Phone className="h-4 w-4 text-muted-foreground" />
+                    <span>{userProfile.phone}</span>
                   </div>
-                  <div className="text-center">
-                    <div className="text-2xl font-bold text-primary">{readingStats.favorites}</div>
-                    <div className="text-sm text-muted-foreground">Favorit</div>
-                  </div>
-                  <div className="text-center">
-                    <div className="text-2xl font-bold text-primary">{readingStats.reviews}</div>
-                    <div className="text-sm text-muted-foreground">Ulasan</div>
+                  <div className="flex items-center gap-2">
+                    <MapPin className="h-4 w-4 text-muted-foreground" />
+                    <span>{userProfile.location}</span>
                   </div>
                 </div>
                 
-                <Button 
-                  onClick={() => setIsEditing(!isEditing)}
-                  className="btn-glow"
-                >
-                  <Edit3 className="h-4 w-4 mr-2" />
-                  Edit Profil
-                </Button>
+                <p className="text-muted-foreground mt-3">{userProfile.bio}</p>
               </div>
             </div>
           </CardContent>
         </Card>
 
-        {/* Profile Edit Modal */}
-        {isEditing && (
-          <div className="modal-overlay flex items-center justify-center p-4">
-            <div className="modal-content w-full max-w-md p-6">
-              <div className="flex items-center justify-between mb-6">
-                <h2 className="text-xl font-semibold">Edit Profil</h2>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => setIsEditing(false)}
-                >
-                  <X className="h-4 w-4" />
-                </Button>
-              </div>
-              
-              <div className="space-y-4">
-                <div>
-                  <Label htmlFor="name">Nama Lengkap</Label>
-                  <Input
-                    id="name"
-                    value={userProfile.name}
-                    onChange={(e) => setUserProfile({...userProfile, name: e.target.value})}
-                  />
-                </div>
-                <div>
-                  <Label htmlFor="email">Email</Label>
-                  <Input
-                    id="email"
-                    type="email"
-                    value={userProfile.email}
-                    onChange={(e) => setUserProfile({...userProfile, email: e.target.value})}
-                  />
-                </div>
-                
-                <div className="flex gap-3 pt-4">
-                  <Button onClick={handleSaveProfile} className="flex-1">
-                    <Save className="h-4 w-4 mr-2" />
-                    Simpan
-                  </Button>
-                  <Button 
-                    variant="outline" 
-                    onClick={() => setIsEditing(false)}
-                    className="flex-1"
-                  >
-                    Batal
-                  </Button>
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
+        {/* Reading Stats */}
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-8">
+          <Card className="book-card">
+            <CardContent className="p-4 text-center">
+              <BookOpen className="h-8 w-8 text-primary mx-auto mb-2" />
+              <div className="text-2xl font-bold text-primary">{readingStats.totalBooks}</div>
+              <div className="text-sm text-muted-foreground">Total Buku</div>
+            </CardContent>
+          </Card>
+          
+          <Card className="book-card">
+            <CardContent className="p-4 text-center">
+              <Clock className="h-8 w-8 text-primary mx-auto mb-2" />
+              <div className="text-2xl font-bold text-primary">{readingStats.currentlyReading}</div>
+              <div className="text-sm text-muted-foreground">Sedang Dibaca</div>
+            </CardContent>
+          </Card>
+          
+          <Card className="book-card">
+            <CardContent className="p-4 text-center">
+              <Star className="h-8 w-8 text-primary mx-auto mb-2" />
+              <div className="text-2xl font-bold text-primary">{readingStats.completedThisMonth}</div>
+              <div className="text-sm text-muted-foreground">Selesai Bulan Ini</div>
+            </CardContent>
+          </Card>
+          
+          <Card className="book-card">
+            <CardContent className="p-4 text-center">
+              <Heart className="h-8 w-8 text-primary mx-auto mb-2" />
+              <div className="text-2xl font-bold text-primary">{readingStats.averageRating}</div>
+              <div className="text-sm text-muted-foreground">Rating Rata-rata</div>
+            </CardContent>
+          </Card>
+          
+          <Card className="book-card">
+            <CardContent className="p-4 text-center">
+              <Clock className="h-8 w-8 text-primary mx-auto mb-2" />
+              <div className="text-2xl font-bold text-primary">{readingStats.totalHours}</div>
+              <div className="text-sm text-muted-foreground">Jam Membaca</div>
+            </CardContent>
+          </Card>
+          
+          <Card className="book-card">
+            <CardContent className="p-4 text-center">
+              <User className="h-8 w-8 text-primary mx-auto mb-2" />
+              <div className="text-lg font-bold text-primary">{readingStats.favoriteGenre}</div>
+              <div className="text-sm text-muted-foreground">Genre Favorit</div>
+            </CardContent>
+          </Card>
+        </div>
 
-        {/* Main Content Tabs */}
-        <Tabs defaultValue="activity" className="space-y-6">
-          <TabsList className="grid w-full grid-cols-3 max-w-md mx-auto">
-            <TabsTrigger value="activity">Aktivitas</TabsTrigger>
-            <TabsTrigger value="favorites">Favorit</TabsTrigger>
+        {/* Tabs Content */}
+        <Tabs defaultValue="currently-reading" className="w-full">
+          <TabsList className="grid w-full grid-cols-3">
+            <TabsTrigger value="currently-reading">Sedang Dibaca</TabsTrigger>
+            <TabsTrigger value="activity">Aktivitas Terbaru</TabsTrigger>
             <TabsTrigger value="settings">Pengaturan</TabsTrigger>
           </TabsList>
-
-          <TabsContent value="activity" className="space-y-6">
-            <Card className="custom-shadow animate-slide-up">
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <BookOpen className="h-5 w-5" />
-                  Aktivitas Terkini
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-4">
-                  {recentActivity.map((activity) => (
-                    <div key={activity.id} className="flex items-center gap-4 p-3 rounded-lg hover:bg-muted/50 transition-colors">
-                      <div className="p-2 rounded-full bg-primary/10">
-                        <activity.icon className="h-4 w-4 text-primary" />
+          
+          <TabsContent value="currently-reading" className="space-y-4">
+            <div className="grid gap-4">
+              {currentlyReading.map((book, index) => (
+                <Card key={index} className="book-card">
+                  <CardContent className="p-4">
+                    <div className="flex items-center gap-4">
+                      <div className="w-16 h-20 bg-muted rounded-lg flex items-center justify-center">
+                        <BookOpen className="h-8 w-8 text-muted-foreground" />
                       </div>
                       <div className="flex-1">
-                        <p className="font-medium">{activity.title}</p>
-                        <p className="text-sm text-muted-foreground">{activity.date}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
-          </TabsContent>
-
-          <TabsContent value="favorites" className="space-y-6">
-            <Card className="custom-shadow animate-slide-up">
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <Heart className="h-5 w-5" />
-                  Buku Favorit
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-                  {favoriteBooks.map((book) => (
-                    <div key={book.id} className="group cursor-pointer">
-                      <div className="aspect-[3/4] relative overflow-hidden rounded-lg mb-2">
-                        <img
-                          src={book.cover}
-                          alt={book.title}
-                          className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                        />
-                        <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                          <Button size="sm" variant="secondary">
-                            Baca
-                          </Button>
+                        <h3 className="font-semibold">{book.title}</h3>
+                        <p className="text-sm text-muted-foreground mb-2">{book.author}</p>
+                        <div className="flex items-center gap-2">
+                          <div className="flex-1 bg-muted rounded-full h-2">
+                            <div 
+                              className="bg-primary h-2 rounded-full transition-all duration-300" 
+                              style={{ width: `${book.progress}%` }}
+                            />
+                          </div>
+                          <span className="text-sm text-muted-foreground">{book.progress}%</span>
                         </div>
                       </div>
-                      <h4 className="font-medium text-sm mb-1 line-clamp-2">{book.title}</h4>
-                      <p className="text-xs text-muted-foreground">{book.author}</p>
                     </div>
-                  ))}
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </TabsContent>
+          
+          <TabsContent value="activity" className="space-y-4">
+            <div className="grid gap-4">
+              {recentActivity.map((activity, index) => (
+                <Card key={index} className="book-card">
+                  <CardContent className="p-4">
+                    <div className="flex items-start gap-4">
+                      <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center">
+                        {activity.type === 'finished' && <BookOpen className="h-5 w-5 text-primary" />}
+                        {activity.type === 'started' && <Clock className="h-5 w-5 text-primary" />}
+                        {activity.type === 'reviewed' && <Star className="h-5 w-5 text-primary" />}
+                      </div>
+                      <div className="flex-1">
+                        <div className="flex items-center gap-2 mb-1">
+                          <span className="font-semibold">{activity.book}</span>
+                          <span className="text-sm text-muted-foreground">oleh {activity.author}</span>
+                        </div>
+                        <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                          <span>
+                            {activity.type === 'finished' && 'Selesai dibaca'}
+                            {activity.type === 'started' && 'Mulai membaca'}
+                            {activity.type === 'reviewed' && 'Memberikan ulasan'}
+                          </span>
+                          <span>•</span>
+                          <span>{activity.date}</span>
+                          {activity.rating && (
+                            <>
+                              <span>•</span>
+                              <div className="flex items-center gap-1">
+                                <Star className="h-3 w-3 fill-yellow-400 text-yellow-400" />
+                                <span>{activity.rating}</span>
+                              </div>
+                            </>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </TabsContent>
+          
+          <TabsContent value="settings" className="space-y-6">
+            <Card className="book-card">
+              <CardHeader>
+                <CardTitle>Preferensi Notifikasi</CardTitle>
+                <CardDescription>
+                  Atur notifikasi yang ingin Anda terima
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <div className="font-medium">Notifikasi Email</div>
+                    <div className="text-sm text-muted-foreground">Terima notifikasi melalui email</div>
+                  </div>
+                  <Button variant="outline" size="sm">
+                    Aktif
+                  </Button>
+                </div>
+                <div className="flex items-center justify-between">
+                  <div>
+                    <div className="font-medium">Rekomendasi Buku</div>
+                    <div className="text-sm text-muted-foreground">Dapatkan rekomendasi buku baru</div>
+                  </div>
+                  <Button variant="outline" size="sm">
+                    Aktif
+                  </Button>
+                </div>
+                <div className="flex items-center justify-between">
+                  <div>
+                    <div className="font-medium">Pengingat Membaca</div>
+                    <div className="text-sm text-muted-foreground">Pengingat untuk melanjutkan membaca</div>
+                  </div>
+                  <Button variant="outline" size="sm">
+                    Nonaktif
+                  </Button>
                 </div>
               </CardContent>
             </Card>
-          </TabsContent>
-
-          <TabsContent value="settings" className="space-y-6">
-            <Card className="custom-shadow animate-slide-up">
+            
+            <Card className="book-card">
               <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <Settings className="h-5 w-5" />
-                  Pengaturan Akun
-                </CardTitle>
+                <CardTitle>Privasi Akun</CardTitle>
+                <CardDescription>
+                  Kelola pengaturan privasi akun Anda
+                </CardDescription>
               </CardHeader>
-              <CardContent className="space-y-6">
-                <div className="space-y-4">
-                  <div className="flex items-center justify-between p-4 border rounded-lg">
-                    <div>
-                      <h4 className="font-medium">Notifikasi Email</h4>
-                      <p className="text-sm text-muted-foreground">Terima email tentang buku baru dan update</p>
-                    </div>
-                    <Button variant="outline" size="sm">
-                      Aktif
-                    </Button>
+              <CardContent className="space-y-4">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <div className="font-medium">Profil Publik</div>
+                    <div className="text-sm text-muted-foreground">Tampilkan aktivitas membaca Anda</div>
                   </div>
-                  
-                  <div className="flex items-center justify-between p-4 border rounded-lg">
-                    <div>
-                      <h4 className="font-medium">Mode Gelap</h4>
-                      <p className="text-sm text-muted-foreground">Gunakan tema gelap untuk kenyamanan mata</p>
-                    </div>
-                    <Button variant="outline" size="sm">
-                      Auto
-                    </Button>
-                  </div>
-                  
-                  <div className="flex items-center justify-between p-4 border rounded-lg">
-                    <div>
-                      <h4 className="font-medium">Privasi Profil</h4>
-                      <p className="text-sm text-muted-foreground">Kontrol siapa yang dapat melihat aktivitas Anda</p>
-                    </div>
-                    <Button variant="outline" size="sm">
-                      Publik
-                    </Button>
-                  </div>
+                  <Button variant="outline" size="sm">
+                    Aktif
+                  </Button>
                 </div>
-                
-                <div className="pt-6 border-t">
-                  <Button variant="destructive" className="w-full">
-                    Hapus Akun
+                <div className="flex items-center justify-between">
+                  <div>
+                    <div className="font-medium">Berbagi Aktivitas</div>
+                    <div className="text-sm text-muted-foreground">Izinkan orang lain melihat aktivitas Anda</div>
+                  </div>
+                  <Button variant="outline" size="sm">
+                    Aktif
                   </Button>
                 </div>
               </CardContent>

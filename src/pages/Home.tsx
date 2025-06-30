@@ -1,218 +1,157 @@
 
-import React, { useEffect, useState } from 'react';
-import { BookCard } from '@/components/BookCard';
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { BookOpen, Search, Star, TrendingUp, Users, Award } from 'lucide-react';
 import { Navigation } from '@/components/Navigation';
-import { Search, TrendingUp, Clock, Star, ArrowRight } from 'lucide-react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { useNavigate } from 'react-router-dom';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 
 const Home = () => {
-  const navigate = useNavigate();
-  const [searchTerm, setSearchTerm] = useState('');
-  const [isLoaded, setIsLoaded] = useState(false);
-
-  useEffect(() => {
-    setIsLoaded(true);
-  }, []);
-
-  // Sample data for featured books
-  const featuredBooks = [
-    {
-      id: '1',
-      title: 'Laskar Pelangi',
-      author: 'Andrea Hirata',
-      coverImage: 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=300&h=400&fit=crop',
-      rating: 5,
-      description: 'Novel klasik Indonesia tentang perjuangan pendidikan di Belitung.'
-    },
-    {
-      id: '2',
-      title: 'Bumi Manusia',
-      author: 'Pramoedya Ananta Toer',
-      coverImage: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&h=400&fit=crop',
-      rating: 4,
-      description: 'Bagian pertama dari Tetralogi Buru yang menggambarkan kehidupan di masa kolonial.'
-    },
-    {
-      id: '3',
-      title: 'Negeri 5 Menara',
-      author: 'Ahmad Fuadi',
-      coverImage: 'https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=300&h=400&fit=crop',
-      rating: 5,
-      description: 'Kisah inspiratif tentang persahabatan dan mimpi di pesantren.'
-    },
-    {
-      id: '4',
-      title: 'Ayat-Ayat Cinta',
-      author: 'Habiburrahman El Shirazy',
-      coverImage: 'https://images.unsplash.com/photo-1512820790803-83ca734da794?w=300&h=400&fit=crop',
-      rating: 4,
-      description: 'Novel romantis yang mengangkat nilai-nilai islami dalam kehidupan.'
-    }
+  const stats = [
+    { label: 'Total Buku', value: '2,500+', icon: BookOpen },
+    { label: 'Pengguna Aktif', value: '1,200+', icon: Users },
+    { label: 'Rating Rata-rata', value: '4.8', icon: Star },
+    { label: 'Trending Bulan Ini', value: '150+', icon: TrendingUp },
   ];
 
-  const recentNews = [
+  const features = [
     {
-      title: 'Koleksi Buku Digital Terbaru Bulan Ini',
-      date: '15 Desember 2024',
-      excerpt: 'Kami telah menambahkan 50 judul buku baru ke dalam koleksi digital...',
-      image: 'https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&h=200&fit=crop'
+      icon: BookOpen,
+      title: 'Koleksi Lengkap',
+      description: 'Ribuan buku dari berbagai genre dan kategori tersedia untuk dibaca'
     },
     {
-      title: 'Program Literasi Digital untuk Pelajar',
-      date: '10 Desember 2024',
-      excerpt: 'Bergabunglah dalam program literasi digital gratis untuk pelajar...',
-      image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=200&fit=crop'
+      icon: Search,
+      title: 'Pencarian Mudah',
+      description: 'Temukan buku favorit Anda dengan sistem pencarian yang canggih'
     },
     {
-      title: 'Maintenance Sistem Terjadwal',
-      date: '5 Desember 2024',
-      excerpt: 'Sistem akan mengalami maintenance pada tanggal 20 Desember...',
-      image: 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=400&h=200&fit=crop'
+      icon: Star,
+      title: 'Review & Rating',
+      description: 'Baca ulasan dari pembaca lain dan berikan rating untuk buku favorit'
+    },
+    {
+      icon: Award,
+      title: 'Rekomendasi Personal',
+      description: 'Dapatkan rekomendasi buku yang sesuai dengan minat baca Anda'
     }
   ];
-
-  const handleSearch = () => {
-    if (searchTerm.trim()) {
-      navigate(`/search?q=${encodeURIComponent(searchTerm)}`);
-    }
-  };
-
-  const handleKeyPress = (e: React.KeyboardEvent) => {
-    if (e.key === 'Enter') {
-      handleSearch();
-    }
-  };
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-gradient-to-br from-background via-background to-muted/30">
       <Navigation />
       
       {/* Hero Section */}
-      <div className="relative bg-gradient-to-br from-primary/5 via-background to-accent/5 overflow-hidden">
-        <div className="absolute inset-0 bg-grid-white/10 bg-grid-16 [mask-image:linear-gradient(0deg,white,rgba(255,255,255,0.6))]" />
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-          <div className={`text-center transition-all duration-1000 ${isLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
-            <h1 className="text-4xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent">
-              Selamat Datang di PustakaWeb
+      <section className="relative py-20 px-4 overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-r from-primary/5 via-transparent to-primary/5"></div>
+        <div className="relative max-w-6xl mx-auto text-center">
+          <div className="animate-fade-in">
+            <h1 className="text-5xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-primary via-primary/90 to-primary/70 bg-clip-text text-transparent">
+              Selamat Datang di Baca Kita
             </h1>
-            <p className="text-xl md:text-2xl mb-8 text-muted-foreground max-w-2xl mx-auto">
-              Perpustakaan Digital Modern untuk Semua
+            <p className="text-xl md:text-2xl text-muted-foreground mb-8 max-w-3xl mx-auto leading-relaxed">
+              Platform digital untuk membaca dan mengelola koleksi buku. 
+              Temukan ribuan buku berkualitas dan nikmati pengalaman membaca yang tak terlupakan.
             </p>
-            
-            {/* Enhanced Search Bar */}
-            <div className="max-w-2xl mx-auto relative group">
-              <div className="absolute -inset-1 bg-gradient-to-r from-primary/50 to-accent/50 rounded-xl blur opacity-0 group-hover:opacity-100 transition duration-300" />
-              <div className="relative flex bg-card rounded-xl border border-border/50 shadow-lg">
-                <Input
-                  type="text"
-                  placeholder="Cari buku, penulis, atau topik..."
-                  value={searchTerm}
-                  onChange={(e) => setSearchTerm(e.target.value)}
-                  onKeyPress={handleKeyPress}
-                  className="flex-1 border-0 bg-transparent text-lg px-6 py-4 focus-visible:ring-0"
-                />
-                <Button 
-                  onClick={handleSearch}
-                  className="m-2 px-6 btn-glow"
-                >
-                  <Search className="h-5 w-5" />
-                </Button>
-              </div>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+              <Button asChild size="lg" className="btn-glow hover-lift">
+                <Link to="/books">
+                  <BookOpen className="mr-2 h-5 w-5" />
+                  Jelajahi Koleksi
+                </Link>
+              </Button>
+              <Button asChild variant="outline" size="lg" className="hover-lift">
+                <Link to="/search">
+                  <Search className="mr-2 h-5 w-5" />
+                  Cari Buku
+                </Link>
+              </Button>
             </div>
           </div>
         </div>
-      </div>
+      </section>
 
       {/* Stats Section */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
-          {[
-            { icon: TrendingUp, value: '2,450', label: 'Total Buku Digital', color: 'text-blue-500' },
-            { icon: Clock, value: '1,234', label: 'Pembaca Aktif', color: 'text-green-500' },
-            { icon: Star, value: '4.8', label: 'Rating Rata-rata', color: 'text-yellow-500' }
-          ].map((stat, index) => (
-            <Card key={index} className="custom-shadow hover-lift animate-fade-in" style={{ animationDelay: `${index * 150}ms` }}>
-              <CardContent className="p-8 text-center">
-                <div className={`inline-flex p-4 rounded-full bg-muted/30 mb-4`}>
-                  <stat.icon className={`h-8 w-8 ${stat.color}`} />
+      <section className="py-16 px-4 bg-card/50">
+        <div className="max-w-6xl mx-auto">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+            {stats.map((stat, index) => (
+              <div key={index} className="text-center animate-scale-in" style={{ animationDelay: `${index * 0.1}s` }}>
+                <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary/10 mb-4">
+                  <stat.icon className="h-8 w-8 text-primary" />
                 </div>
-                <h3 className="text-3xl font-bold text-foreground mb-2">{stat.value}</h3>
-                <p className="text-muted-foreground font-medium">{stat.label}</p>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-
-        {/* Featured Books */}
-        <div className="mb-16">
-          <div className="flex justify-between items-center mb-8">
-            <div>
-              <h2 className="text-3xl font-bold text-foreground mb-2">Buku Pilihan</h2>
-              <p className="text-muted-foreground">Koleksi terbaik yang direkomendasikan untuk Anda</p>
-            </div>
-            <Button variant="outline" className="group hover:bg-primary hover:text-primary-foreground">
-              Lihat Semua
-              <ArrowRight className="h-4 w-4 ml-2 transition-transform group-hover:translate-x-1" />
-            </Button>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {featuredBooks.map((book, index) => (
-              <div 
-                key={book.id} 
-                className="animate-fade-in"
-                style={{ animationDelay: `${index * 100}ms` }}
-              >
-                <BookCard 
-                  {...book} 
-                  onClick={() => navigate(`/book/${book.id}`)}
-                />
+                <div className="text-3xl font-bold text-primary mb-2">{stat.value}</div>
+                <div className="text-sm text-muted-foreground">{stat.label}</div>
               </div>
             ))}
           </div>
         </div>
+      </section>
 
-        {/* News & Information */}
-        <div>
-          <div className="mb-8">
-            <h2 className="text-3xl font-bold text-foreground mb-2">Berita & Informasi</h2>
-            <p className="text-muted-foreground">Update terbaru dari PustakaWeb</p>
+      {/* Features Section */}
+      <section className="py-20 px-4">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold mb-4">Mengapa Memilih Baca Kita?</h2>
+            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+              Kami menyediakan platform terbaik untuk pengalaman membaca digital yang nyaman dan menyenangkan
+            </p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {recentNews.map((news, index) => (
-              <Card 
-                key={index} 
-                className="group hover-lift custom-shadow animate-fade-in cursor-pointer overflow-hidden"
-                style={{ animationDelay: `${index * 150}ms` }}
-              >
-                <div className="aspect-video relative overflow-hidden">
-                  <img 
-                    src={news.image} 
-                    alt={news.title}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-                </div>
-                <CardHeader className="pb-2">
-                  <CardTitle className="text-lg group-hover:text-primary transition-colors">
-                    {news.title}
-                  </CardTitle>
-                  <p className="text-sm text-muted-foreground">{news.date}</p>
+          
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {features.map((feature, index) => (
+              <Card key={index} className="book-card group">
+                <CardHeader className="text-center">
+                  <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary/10 mb-4 group-hover:bg-primary/20 transition-colors">
+                    <feature.icon className="h-8 w-8 text-primary" />
+                  </div>
+                  <CardTitle className="text-xl">{feature.title}</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-muted-foreground mb-4">{news.excerpt}</p>
-                  <Button variant="link" className="p-0 h-auto font-medium group">
-                    Baca Selengkapnya
-                    <ArrowRight className="h-3 w-3 ml-1 transition-transform group-hover:translate-x-1" />
-                  </Button>
+                  <CardDescription className="text-center">
+                    {feature.description}
+                  </CardDescription>
                 </CardContent>
               </Card>
             ))}
           </div>
         </div>
-      </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-20 px-4 bg-gradient-to-r from-primary/5 to-primary/10">
+        <div className="max-w-4xl mx-auto text-center">
+          <h2 className="text-4xl font-bold mb-6">Mulai Petualangan Membaca Anda</h2>
+          <p className="text-xl text-muted-foreground mb-8">
+            Bergabunglah dengan ribuan pembaca lainnya dan temukan buku-buku terbaik di Baca Kita
+          </p>
+          <Button asChild size="lg" className="btn-glow hover-lift">
+            <Link to="/account">
+              Mulai Sekarang
+            </Link>
+          </Button>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="py-12 px-4 bg-card border-t">
+        <div className="max-w-6xl mx-auto text-center">
+          <div className="flex items-center justify-center space-x-3 mb-4">
+            <div className="p-2 rounded-lg bg-primary/10">
+              <BookOpen className="h-6 w-6 text-primary" />
+            </div>
+            <div className="flex flex-col">
+              <span className="text-2xl font-bold">Baca Kita</span>
+              <span className="text-sm text-muted-foreground">
+                Blora Membaca, Blora Bercahaya
+              </span>
+            </div>
+          </div>
+          <p className="text-muted-foreground">
+            © 2024 Baca Kita. Platform digital untuk membaca dan mengelola koleksi buku.
+          </p>
+        </div>
+      </footer>
     </div>
   );
 };

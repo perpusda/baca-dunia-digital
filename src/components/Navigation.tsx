@@ -42,9 +42,14 @@ export const Navigation = ({ userRole = 'user' }: NavigationProps) => {
               <div className="p-2 rounded-lg bg-primary/10 group-hover:bg-primary/20 transition-colors">
                 <BookOpen className="h-6 w-6 text-primary" />
               </div>
-              <span className="text-xl font-bold bg-gradient-to-r from-primary to-primary/80 bg-clip-text text-transparent">
-                PustakaWeb
-              </span>
+              <div className="flex flex-col">
+                <span className="text-xl font-bold bg-gradient-to-r from-primary to-primary/80 bg-clip-text text-transparent">
+                  Baca Kita
+                </span>
+                <span className="text-xs text-muted-foreground/80 font-medium">
+                  Blora Membaca, Blora Bercahaya
+                </span>
+              </div>
             </NavLink>
 
             {/* Desktop Navigation */}
@@ -101,7 +106,12 @@ export const Navigation = ({ userRole = 'user' }: NavigationProps) => {
                     <div className="p-2 rounded-lg bg-primary/10">
                       <BookOpen className="h-5 w-5 text-primary" />
                     </div>
-                    <span className="font-bold text-lg">PustakaWeb</span>
+                    <div className="flex flex-col">
+                      <span className="font-bold text-lg">Baca Kita</span>
+                      <span className="text-xs text-muted-foreground/80">
+                        Blora Membaca, Blora Bercahaya
+                      </span>
+                    </div>
                   </div>
                   <Button
                     variant="ghost"
