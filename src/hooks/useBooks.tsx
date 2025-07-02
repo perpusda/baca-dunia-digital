@@ -56,7 +56,7 @@ export const useBooks = () => {
     try {
       const { data, error } = await supabase
         .from('books')
-        .insert([bookData])
+        .insert(bookData)
         .select()
         .single();
 
