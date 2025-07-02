@@ -22,6 +22,20 @@ export interface Book {
   updated_at: string;
 }
 
+export interface BookInput {
+  title: string;
+  author: string;
+  category: string;
+  description?: string;
+  cover_url?: string;
+  pdf_url?: string;
+  published_year?: number;
+  isbn?: string;
+  pages?: number;
+  language?: string;
+  status?: string;
+}
+
 export const useBooks = () => {
   const [books, setBooks] = useState<Book[]>([]);
   const [loading, setLoading] = useState(true);
@@ -52,7 +66,7 @@ export const useBooks = () => {
     }
   };
 
-  const addBook = async (bookData: Partial<Book>) => {
+  const addBook = async (bookData: BookInput) => {
     try {
       const { data, error } = await supabase
         .from('books')
@@ -73,7 +87,7 @@ export const useBooks = () => {
     }
   };
 
-  const updateBook = async (id: string, updates: Partial<Book>) => {
+  const updateBook = async (id: string, updates: Partial<BookInput>) => {
     try {
       const { data, error } = await supabase
         .from('books')
