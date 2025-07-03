@@ -4,6 +4,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Navigation } from '@/components/Navigation';
 import { AdminBooks } from '@/components/AdminBooks';
 import { AdminPosts } from '@/components/AdminPosts';
+import AdminReports from '@/components/AdminReports';
 import { Book, FileText, Users, BarChart3 } from 'lucide-react';
 
 const Admin = () => {
@@ -53,10 +54,7 @@ const Admin = () => {
           </TabsContent>
           
           <TabsContent value="reports" className="mt-6">
-            <div className="bg-white rounded-lg p-6">
-              <h3 className="text-lg font-semibold mb-4">Laporan</h3>
-              <p className="text-gray-500">Fitur laporan akan segera tersedia.</p>
-            </div>
+            <AdminReports />
           </TabsContent>
         </Tabs>
       </main>
