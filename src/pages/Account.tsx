@@ -13,16 +13,16 @@ import { useAuth } from '@/hooks/useAuth';
 import { supabase } from '@/integrations/supabase/client';
 
 const Account = () => {
-  const { user, userProfile, signOut } = useAuth();
+  const { user, userProfile, signOut, loading } = useAuth();
   const [isEditing, setIsEditing] = useState(false);
   const [editedName, setEditedName] = useState(userProfile?.full_name || '');
-  const [loading, setLoading] = useState(false);
+  const [updateLoading, setUpdateLoading] = useState(false);
   const [message, setMessage] = useState('');
 
   const handleSaveProfile = async () => {
     if (!user || !editedName.trim()) return;
     
-    setLoading(true);
+    setUpdateLoading(true);
     setMessage('');
     
     try {
@@ -32,6 +32,7 @@ const Account = () => {
         .eq('id', user.id);
       
       if (error) {
+        console.error('Update profile error:', error);
         setMessage('Gagal memperbarui profil');
       } else {
         setMessage('Profil berhasil diperbarui!');
@@ -40,9 +41,10 @@ const Account = () => {
         window.location.reload();
       }
     } catch (error) {
+      console.error('Update profile error:', error);
       setMessage('Terjadi kesalahan');
     } finally {
-      setLoading(false);
+      setUpdateLoading(false);
     }
   };
 
@@ -50,12 +52,33 @@ const Account = () => {
     await signOut();
   };
 
-  if (!user || !userProfile) {
+  // Show loading state
+  if (loading) {
     return (
       <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100">
         <Navigation />
         <div className="flex items-center justify-center min-h-[60vh]">
-          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
+          <div className="text-center">
+            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary mx-auto mb-4"></div>
+            <p className="text-gray-600">Memuat data akun...</p>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // Show error state if no user or profile
+  if (!user) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100">
+        <Navigation />
+        <div className="flex items-center justify-center min-h-[60vh]">
+          <div className="text-center">
+            <p className="text-gray-600 mb-4">Tidak dapat memuat data akun</p>
+            <Button onClick={() => window.location.href = '/auth'}>
+              Masuk Kembali
+            </Button>
+          </div>
         </div>
       </div>
     );
@@ -87,7 +110,7 @@ const Account = () => {
                   </CardDescription>
                 </div>
                 <div className="flex items-center gap-2">
-                  {userProfile.role === 'admin' && (
+                  {userProfile?.role === 'admin' && (
                     <Badge variant="default">
                       <Shield className="h-3 w-3 mr-1" />
                       Administrator
@@ -97,7 +120,10 @@ const Account = () => {
                     <Button
                       variant="outline"
                       size="sm"
-                      onClick={() => setIsEditing(true)}
+                      onClick={() => {
+                        setIsEditing(true);
+                        setEditedName(userProfile?.full_name || '');
+                      }}
                     >
                       <Edit className="h-4 w-4 mr-1" />
                       Edit
@@ -109,7 +135,8 @@ const Account = () => {
                         size="sm"
                         onClick={() => {
                           setIsEditing(false);
-                          setEditedName(userProfile.full_name || '');
+                          setEditedName(userProfile?.full_name || '');
+                          setMessage('');
                         }}
                       >
                         <X className="h-4 w-4" />
@@ -117,10 +144,10 @@ const Account = () => {
                       <Button
                         size="sm"
                         onClick={handleSaveProfile}
-                        disabled={loading}
+                        disabled={updateLoading}
                       >
                         <Save className="h-4 w-4 mr-1" />
-                        {loading ? 'Menyimpan...' : 'Simpan'}
+                        {updateLoading ? 'Menyimpan...' : 'Simpan'}
                       </Button>
                     </div>
                   )}
@@ -145,7 +172,7 @@ const Account = () => {
                   />
                 ) : (
                   <div className="p-3 bg-gray-50 rounded-md">
-                    {userProfile.full_name || 'Belum diatur'}
+                    {userProfile?.full_name || 'Belum diatur'}
                   </div>
                 )}
               </div>
@@ -161,22 +188,24 @@ const Account = () => {
               <div className="space-y-2">
                 <Label>Peran</Label>
                 <div className="p-3 bg-gray-50 rounded-md">
-                  <Badge variant={userProfile.role === 'admin' ? 'default' : 'secondary'}>
-                    {userProfile.role === 'admin' ? 'Administrator' : 'Pengguna'}
+                  <Badge variant={userProfile?.role === 'admin' ? 'default' : 'secondary'}>
+                    {userProfile?.role === 'admin' ? 'Administrator' : 'Pengguna'}
                   </Badge>
                 </div>
               </div>
               
-              <div className="space-y-2">
-                <Label>Tanggal Bergabung</Label>
-                <div className="p-3 bg-gray-50 rounded-md">
-                  {new Date(userProfile.created_at).toLocaleDateString('id-ID', {
-                    year: 'numeric',
-                    month: 'long',
-                    day: 'numeric'
-                  })}
+              {userProfile?.created_at && (
+                <div className="space-y-2">
+                  <Label>Tanggal Bergabung</Label>
+                  <div className="p-3 bg-gray-50 rounded-md">
+                    {new Date(userProfile.created_at).toLocaleDateString('id-ID', {
+                      year: 'numeric',
+                      month: 'long',
+                      day: 'numeric'
+                    })}
+                  </div>
                 </div>
-              </div>
+              )}
             </CardContent>
           </Card>
 

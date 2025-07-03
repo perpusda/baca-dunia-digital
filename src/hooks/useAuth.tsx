@@ -45,7 +45,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
         .from('profiles')
         .select('*')
         .eq('id', userId)
-        .single();
+        .maybeSingle();
       
       if (error) {
         console.error('Error fetching user profile:', error);
@@ -60,43 +60,87 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   };
 
   useEffect(() => {
+    let mounted = true;
+
     // Set up auth state listener
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
       async (event, session) => {
         console.log('Auth state change:', event, session?.user?.id);
+        
+        if (!mounted) return;
+        
         setSession(session);
         setUser(session?.user ?? null);
         
         if (session?.user) {
           // Fetch user profile after successful authentication
-          setTimeout(async () => {
+          try {
             const profile = await fetchUserProfile(session.user.id);
-            setUserProfile(profile);
-            setLoading(false);
-          }, 0);
+            if (mounted) {
+              setUserProfile(profile);
+              setLoading(false);
+            }
+          } catch (error) {
+            console.error('Error fetching profile:', error);
+            if (mounted) {
+              setUserProfile(null);
+              setLoading(false);
+            }
+          }
         } else {
-          setUserProfile(null);
-          setLoading(false);
+          if (mounted) {
+            setUserProfile(null);
+            setLoading(false);
+          }
         }
       }
     );
 
     // Check for existing session
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      setSession(session);
-      setUser(session?.user ?? null);
-      
-      if (session?.user) {
-        fetchUserProfile(session.user.id).then((profile) => {
-          setUserProfile(profile);
-          setLoading(false);
-        });
-      } else {
-        setLoading(false);
-      }
-    });
+    const initializeAuth = async () => {
+      try {
+        const { data: { session }, error } = await supabase.auth.getSession();
+        
+        if (error) {
+          console.error('Error getting session:', error);
+          if (mounted) setLoading(false);
+          return;
+        }
 
-    return () => subscription.unsubscribe();
+        if (!mounted) return;
+        
+        setSession(session);
+        setUser(session?.user ?? null);
+        
+        if (session?.user) {
+          try {
+            const profile = await fetchUserProfile(session.user.id);
+            if (mounted) {
+              setUserProfile(profile);
+              setLoading(false);
+            }
+          } catch (error) {
+            console.error('Error fetching profile:', error);
+            if (mounted) {
+              setUserProfile(null);
+              setLoading(false);
+            }
+          }
+        } else {
+          if (mounted) setLoading(false);
+        }
+      } catch (error) {
+        console.error('Error initializing auth:', error);
+        if (mounted) setLoading(false);
+      }
+    };
+
+    initializeAuth();
+
+    return () => {
+      mounted = false;
+      subscription.unsubscribe();
+    };
   }, []);
 
   const signUp = async (email: string, password: string, fullName?: string) => {
